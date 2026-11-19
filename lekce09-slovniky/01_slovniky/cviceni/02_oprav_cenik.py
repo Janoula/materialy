@@ -10,4 +10,8 @@
 cenik = {"pivo": 45, "víno": 60, "džus": 35}
 
 napoj = input("Co si dáš? ")
-print(f"{napoj} stojí {cenik[napoj]} Kč.")
+napoj = napoj.strip().lower()
+if napoj not in cenik:
+    print("Tohle nemáme.")
+else:
+    print(f"{napoj} stojí {cenik[napoj]} Kč.")

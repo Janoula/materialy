@@ -12,4 +12,9 @@
 #
 #    Vyzkoušej ji na seznamech [1, 2, 1], [1, 3, 2], [1, 5, 1] a [].
 
-
+def vyhodnot_vysvedceni(seznam_znamek):
+    if len(seznam_znamek) == 0:
+        print("bez známek")
+    elif "5" in seznam_znamek:
+        print("neprospěl/a")
+    elif sum(seznam_znamek)/len(seznam_znamek) < 1.5 and 

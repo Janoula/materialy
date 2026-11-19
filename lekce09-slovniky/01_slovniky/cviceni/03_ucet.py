@@ -9,3 +9,10 @@
 
 cenik = {"pivo": 45, "víno": 60, "džus": 35, "voda": 20}
 objednavka = ["pivo", "víno", "šampaňské", "pivo", "džus"]
+
+for piti in objednavka:
+    if piti not in cenik:
+        print(f"Tohle nemáme: {piti}")
+    else:
+        
+
