@@ -15,11 +15,11 @@ class Kniha:
         self.autor = autor
         self.stran = stran
 
-    def vypis():
+    def vypis(self):
         print(f"{self.nazev} ({self.autor}), {self.stran} stran")
 
     def vypis_delku(self):
-        if stran < 250:
+        if self.stran < 250:
             print(f"{self.nazev} je krátká kniha.")
         else:
             print(f"{self.nazev} je dlouhá kniha.")
@@ -27,7 +27,7 @@ class Kniha:
 
 saturnin = Kniha("Saturnin", "Zdeněk Jirotka", 200)
 saturnin.vypis()
-saturnin.vypis_delka()
+saturnin.vypis_delku()
 
 babicka = Kniha("Babička", "Božena Němcová", 300)
 babicka.vypis()

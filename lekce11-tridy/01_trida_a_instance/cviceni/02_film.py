@@ -12,3 +12,18 @@
 #
 #    Pelíšky jsou z roku 1999 s hodnocením 90 %, Vratné lahve z roku
 #    2007 s hodnocením 79 %.
+
+class Film:
+    def __init__(self, nazev, rok, hodnoceni):
+        self.nazev = nazev
+        self.rok = rok
+        self.hodnoceni = hodnoceni
+
+pelisky = Film("Pelíšky", 1999, 90)
+vratne_lahve = Film("Vratné lahve", 2007, 79)
+if pelisky.hodnoceni > vratne_lahve.hodnoceni:
+    lepsi = pelisky.nazev
+else:
+    lepsi = vratne_lahve.nazev
+print(f"Lepší hodnocení má {lepsi} ({lepsi.hodnoceni})")
+

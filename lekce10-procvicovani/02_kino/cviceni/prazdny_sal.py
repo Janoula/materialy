@@ -45,19 +45,19 @@ sal = vytvor_sal(rad, sedadel)
 def rezervace(sal):
     while True:
         jmeno = input("Rezervace na jméno: ").strip
-        rada = int(input("Zadej číslo řady: "))
-        misto = int(input("Zadej číslo místa: "))
+        rada = (input("Zadej číslo řady: "))
+        misto = (input("Zadej číslo místa: "))
         if rada.isdigit() and misto.isdigit() and jmeno is not None:
-            continue
+            rada = int(rada)
+            misto = int(misto)
+            sal[rada][misto] = jmeno
+            print("Zarezervováno.")
         elif jmeno is None:
             print("Zadej jméno: ")
             continue
-        elif rada.isdigit() is False or misto.isdigit() is False:
-            print("Řada i místo musí být číslo.")
-            continue
         else:
-            sal[rada][misto] = jmeno
-            print("Zarezervováno.")
+            print("Řada i místo musejí být číslo")
+            continue
         return sal
 
 zobraz(sal)

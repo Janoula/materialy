@@ -23,8 +23,9 @@ def vypis(permanentka):
 def pouzij(permanentka):
     if permanentka["vstupy"] == 0:
         return False
-    permanentka["vstupy"] -= 1
-    return True
+    else:
+        permanentka["vstupy"] -= 1
+        return True
 
 
 def dobij(permanentka, pocet):
