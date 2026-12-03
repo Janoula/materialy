@@ -11,18 +11,20 @@ def vytvor_sal(rad, sedadel):
 vytvor_sal(5,5)
 vytvor_sal(4,2)
 
-# Napiš funkci `zobraz`, která sál vypíše. Nad místy jsou jejich čísla a každá
-# řada má svůj řádek. Zatím je všechno volné, takže každé místo se vypíše jako
-# tečka.
+def zobraz(sal):
+    print(" " * 8, end="")
+    for i in range(sedadel):
+        print(i, end=" ")
+    print()
+    for i, rada in enumerate(sal):
+        print(f"Řada{i:>3} ", end="")
+        for sedadlo in rada:
+            if sedadlo is None:
+                print(".", end=" ")
+            else:
+                print("X", end=" ")
+        print()
 
-# Zarovnání stačí pro sál s nejvýš 9 řadami a 9 místy v řadě. Dvouciferná čísla
-# by sloupce posunula.
- 
-def zobraz():
-    for r, rada in enumerate(sal):
-        for s, sedadlo in enumerate(sedadel):
-            print(r, rada)
-        print(s, sedadlo)
 
 def vytvor_sal(rad, sedadel):
     sal = []
@@ -33,25 +35,38 @@ def vytvor_sal(rad, sedadel):
         sal.append(rada)
     return sal
 
+
+
+
 sedadel = int(input("Kolik sedadel? "))
 rad = int(input("Kolik řad? "))
-
 sal = vytvor_sal(rad, sedadel)
 
-sal[1][2] = "Anna"
-sal[1][3] = "Petra"
-print(" " * 8, end="")
-for i in range(sedadel):
-    print(i, end=" ")
-print()
-for i, rada in enumerate(sal):
-    print(f"Řada{i:>3} ", end="")
-    for sedadlo in rada:
-        if sedadlo is None:
-            print(".", end=" ")
+def rezervace(sal):
+    while True:
+        jmeno = input("Rezervace na jméno: ").strip
+        rada = int(input("Zadej číslo řady: "))
+        misto = int(input("Zadej číslo místa: "))
+        if rada.isdigit() and misto.isdigit() and jmeno is not None:
+            continue
+        elif jmeno is None:
+            print("Zadej jméno: ")
+            continue
+        elif rada.isdigit() is False or misto.isdigit() is False:
+            print("Řada i místo musí být číslo.")
+            continue
         else:
-            print("X", end=" ")
-    print()
+            sal[rada][misto] = jmeno
+            print("Zarezervováno.")
+        return sal
+
+zobraz(sal)
+rezervace(sal)
+zobraz(sal)
+
+
+# sal[1][2] = "Anna"
+# sal[1][3] = "Petra"
 
 def nacti_cislo(TEXT, pocet):
     while True:
@@ -69,6 +84,7 @@ def nacti_cislo(TEXT, pocet):
 RAD = 5
 MIST = 8
 
-rada = nacti_cislo("Řada: ", RAD)
-misto = nacti_cislo("Místo: ", MIST)
-print(f"Vybrala sis řadu {rada}, místo {misto}.")
+vytvor_sal(RAD,MIST)
+zobraz(sal)
+rezervace(sal)
+zobraz(sal)
