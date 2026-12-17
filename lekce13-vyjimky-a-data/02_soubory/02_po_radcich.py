@@ -10,6 +10,7 @@ slozka = Path(__file__).parent
 # Soubor jde procházet cyklem for, stejně jako text nebo seznam. Každé
 # kolo dostaneš jeden řádek:
 with open(slozka / "nakup.txt", encoding="utf-8") as soubor:
+    print(type(soubor))
     for radek in soubor:
         print("- " + radek)
 # - rohlíky
@@ -32,6 +33,7 @@ with open(slozka / "nakup.txt", encoding="utf-8") as soubor:
         polozky.append(radek.strip())
 
 print(polozky)              # ['rohlíky', 'mléko', 'máslo', 'jablka']
+print(type(polozky))
 
 # Teď je nákup obyčejný seznam z lekce 8 a dál s ním pracuješ jako
 # s každým jiným seznamem:

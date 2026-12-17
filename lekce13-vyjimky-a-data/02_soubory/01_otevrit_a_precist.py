@@ -9,12 +9,15 @@
 # Python ho přečte takhle:
 from pathlib import Path
 
+cesta_k_tomuto_souboru = Path(__file__)
 slozka = Path(__file__).parent
 
 with open(slozka / "nakup.txt", encoding="utf-8") as soubor:
     obsah = soubor.read()
 
+print(type(obsah))
 print(obsah)
+
 # rohlíky
 # mléko
 # máslo

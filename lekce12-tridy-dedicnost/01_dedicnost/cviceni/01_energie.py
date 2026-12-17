@@ -32,15 +32,24 @@ class Osoba:
     def __init__(self, jmeno, energie=100):
         self.jmeno = jmeno
         self.energie = energie
-
-    def __str__(self):
-        return f"{self.jmeno} (energie: {self.energie})"
-
     def ma_silu(self):
         return self.energie > 0
 
+class Trenerka(Osoba):
+    def __str__(self):
+        return f"{self.jmeno} (energie: {self.energie})"
+    def potrap(cil):
+        print(f"{self.jmeno} trénuje, cvičí {cil}")
+
+class Kucharka(Osoba):
+    def uvar(cil):
+        print(f"Vaří {self.jmeno}, porci dostane {cil}")
+
+class Cil(Osoba):
     def unav(self, kolik):
         self.energie = max(0, self.energie - kolik)
-
     def posilni(self, kolik):
         self.energie = min(100, self.energie + kolik)
+
+Hana = Trenerka("Hana")
+Pavla = Kucharka("Pavla")

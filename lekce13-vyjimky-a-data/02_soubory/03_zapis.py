@@ -7,6 +7,11 @@ from pathlib import Path
 
 slozka = Path(__file__).parent
 
+with open(slozka / "ahoj.txt", mode = "w", encoding="utf-8") as soubor:
+    print("Ahoj podruhe", file = soubor)
+
+print("Hotovo")
+
 # Do souboru zapisuješ, když ho otevřeš s mode="w" (write, zapsat).
 # Psát do něj umíš: print má parametr file, a když mu dáš soubor,
 # vypíše text do něj místo na obrazovku:

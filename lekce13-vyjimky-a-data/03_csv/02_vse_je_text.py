@@ -9,10 +9,19 @@ from pathlib import Path
 slozka = Path(__file__).parent
 
 with open(slozka / "vypis.csv", encoding="utf-8", newline="") as soubor:
-    radky = list(csv.DictReader(soubor))
+    seznam = list(csv.DictReader(soubor))
+
+soucet = 0
+for slovnik in seznam:
+    try:
+        vydaj = int(slovnik["castka"])
+    except ValueError:
+        vydaj = 0
+    soucet = soucet + vydaj
+print(soucet)
 
 # Částka v minulém souboru vypadala jako číslo, ale je to text:
-print(type(radky[0]["castka"]))         # <class 'str'>
+print(type(seznam[0]["castka"]))         # <class 'str'>
 
 # Sečíst ji tak nejde:
 #
